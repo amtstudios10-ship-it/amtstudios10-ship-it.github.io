@@ -5,23 +5,30 @@
 <body><main>
 <nav><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
 <h1>Privacy Policy</h1>
-<p class="lead">AtmosphereNetwork Uploader &middot; last updated 13 November 2026</p>
+<p class="lead">AtmosphereNetwork Uploader &middot; last updated 7 December 2026</p>
 <h2>Who uses this app</h2>
 <p>AtmosphereNetwork Uploader is a private tool operated by AMT Studios. It is used only to publish AMT Studios'
 own videos to AMT Studios' own YouTube channels. It is not available to the public.</p>
 <h2>What Google data it uses</h2>
-<p>With the channel owner's permission, the app uses the YouTube Data API with these permissions:</p>
+<p>With the channel owner's permission, the app uses these Google permissions, only for AMT Studios' own channels:</p>
 <ul>
 <li><b>Upload YouTube videos</b> (<code>youtube.upload</code>): to upload the channel's own videos.</li>
-<li><b>Manage YouTube videos and captions</b> (<code>youtube.force-ssl</code>): to set each video's thumbnail and
-captions, and to read the channel's own ID to confirm the upload goes to the right channel.</li>
+<li><b>Manage your YouTube account</b> (<code>youtube.force-ssl</code>): to set each own video's title, description,
+translations, thumbnail, captions and publish time; to add own videos to the channel's own playlists; to remove
+the channel's own videos that are replaced by a corrected version; to update the channel's own banner, description
+and keywords; and to read the channel's own ID, subscriber count and view counts.</li>
+<li><b>View YouTube Analytics reports</b> (<code>yt-analytics.readonly</code>): to read the channel's own totals
+(views, watch time, average view length per video) for a private monthly and weekly report for the owner.</li>
 </ul>
-<p>The app does not read, collect or store viewers' data, comments, subscriber lists, analytics or any other
-person's information.</p>
+<p>The app does not read, collect or store viewers' personal data, comments, subscriber lists or any other
+person's information. Analytics are only ever read as totals for AMT Studios' own videos.</p>
 <h2>How the data is stored</h2>
 <p>The permission tokens Google issues are stored only on AMT Studios' own computer, in a folder that only the
 owner can read. They are never sold, shared with anyone, sent to any other service, or used for advertising or
 to train AI models.</p>
+<p>The owner's private quality report (still frames of our own videos and our own channels' view totals, with
+names, links and IDs removed) is checked once a day with Google's Gemini API and NVIDIA's hosted vision model.
+Nothing else from Google APIs leaves AMT Studios' computer.</p>
 <h2>How to remove access</h2>
 <p>Access can be removed at any time from the Google Account's
 <a href="https://myaccount.google.com/permissions">Third-party apps &amp; services</a> page. Removing it stops
