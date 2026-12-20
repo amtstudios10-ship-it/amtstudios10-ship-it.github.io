@@ -18,12 +18,7 @@ var pc=document.getElementById('pc');if(pc){var focus=true,left=1500,run=null;
 // chapter links on video pages
 document.querySelectorAll('[data-seek]').forEach(function(a){a.onclick=function(e){e.preventDefault();var p=a.dataset.seek.split(':').map(Number),s=0;p.forEach(function(x){s=s*60+x});
  var f=document.getElementById('yt');f.src=f.src.split('?')[0]+'?rel=0&autoplay=1&start='+s;window.scrollTo({top:f.getBoundingClientRect().top+scrollY-80,behavior:'smooth'})}});
-// destinations: map + search + channel filter
-if(window.PINS&&window.L){var m=L.map('map',{minZoom:2,maxBounds:[[-85,-180],[85,180]],maxBoundsViscosity:1}).setView([25,10],2);
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:8,noWrap:true,bounds:[[-85,-180],[85,180]]}).addTo(m);
- window.PINS.forEach(function(p){var pop='<a href="'+p.u+'">'+p.t.replace(/</g,'&lt;')+'</a>';
-  if(p.pts.length>1)L.polyline(p.pts,{color:'#e3a857',weight:1.5,opacity:.7,dashArray:'4 6'}).addTo(m).bindPopup(pop);
-  p.pts.forEach(function(q){L.circleMarker(q,{radius:p.s?4:6,color:p.s?'#8fb8d8':'#e3a857',fillColor:p.s?'#b9d6ea':'#f0c27f',fillOpacity:.85,weight:1}).addTo(m).bindPopup(p.s?pop.replace('<a ','<a target="_blank" rel="noopener" ')+' (Short)':pop)})});}
+// destinations: search + channel filter (20 Dec: map removed)
 var q=document.getElementById('q'),ch=null;function filt(){var t=(q.value||'').toLowerCase();document.querySelectorAll('#dirs .vc').forEach(function(c){var ok=(!t||c.textContent.toLowerCase().indexOf(t)>=0)&&(!ch||c.querySelector('small').textContent===ch);c.style.display=ok?'':'none'})}
 if(q){q.oninput=filt;document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){var n=window.CHNAME[b.dataset.ch];ch=(ch===n)?null:n;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',ch&&window.CHNAME[x.dataset.ch]===ch)});filt()}})}
 })();
