@@ -1,4 +1,4 @@
-window.CHNAME={"RailBoss": "Rail Boss", "SkyBound": "SkyBound", "CyberCafe": "Retro House", "OceanBoss": "Ocean Boss", "TrailBoss": "Trail Boss"};
+window.CHNAME={"RailBoss": "Rail Boss", "SkyBound": "SkyBound TV", "CyberCafe": "Retro House", "OceanBoss": "Ocean Boss", "TrailBoss": "Trail Boss"};
 (function(){
 var P=window.PLAYER,yt=document.getElementById('yt');
 function show(k){var l=P&&P[k];if(!l||!l.length)return;var v=l[0];
