@@ -9,12 +9,14 @@ function show(k){var l=P&&P[k];if(!l||!l.length)return;var v=l[0];
  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===k)});}
 if(P&&yt){document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});show('weekly');}
 // pomodoro 25/5 with a soft chime
-var pc=document.getElementById('pc');if(pc){var focus=true,left=1500,run=null;
+var pc=document.getElementById('pc');if(pc){var focus=true,left=1500,end=0,run=null,ac=null,go=document.getElementById('pgo');   // 22 Dec: follows the clock (stays right in a background tab)
  function draw(){pc.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');document.getElementById('pm').textContent=focus?'Focus':'Rest';}
- function chime(){try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=660;g.gain.setValueAtTime(0.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(0.18,a.currentTime+0.05);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+2.2);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+2.3);}catch(e){}}
- document.getElementById('pgo').onclick=function(){if(run){clearInterval(run);run=null;this.textContent='Start';return}this.textContent='Pause';
-  run=setInterval(function(){left--;if(left<=0){chime();focus=!focus;left=focus?1500:300;}draw()},1000)};
- document.getElementById('prs').onclick=function(){clearInterval(run);run=null;focus=true;left=1500;document.getElementById('pgo').textContent='Start';draw()};draw();}
+ function chime(){try{var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=660;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+2.2);o.connect(g).connect(ac.destination);o.start();o.stop(t+2.3);}catch(e){}}
+ function tick(){var now=Date.now(),rang=false;while(now>=end){focus=!focus;end+=(focus?1500:300)*1000;rang=true}left=Math.ceil((end-now)/1000);if(rang)chime();draw()}
+ function halt(){clearInterval(run);run=null;go.textContent='Start'}
+ go.onclick=function(){if(run){tick();halt();return}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  end=Date.now()+left*1000;go.textContent='Pause';run=setInterval(tick,500)};
+ document.getElementById('prs').onclick=function(){halt();focus=true;left=1500;draw()};draw();}
 // chapter links on video pages
 document.querySelectorAll('[data-seek]').forEach(function(a){a.onclick=function(e){e.preventDefault();var p=a.dataset.seek.split(':').map(Number),s=0;p.forEach(function(x){s=s*60+x});
  var f=document.getElementById('yt');f.src=f.src.split('?')[0]+'?rel=0&autoplay=1&start='+s;window.scrollTo({top:f.getBoundingClientRect().top+scrollY-80,behavior:'smooth'})}});
