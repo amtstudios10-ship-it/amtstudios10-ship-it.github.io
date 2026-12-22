@@ -4,22 +4,28 @@
 <style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;gap:10px;padding:10px;background:#17181b;color:#efe7d6;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Avenir Next","Segoe UI",sans-serif}
 iframe{flex:1 0 200px;min-height:200px;width:100%;border:0;border-radius:10px;background:#000}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row b{font-size:1.6rem;font-variant-numeric:tabular-nums;color:#f0c27f}
-button,select{background:#2a2d33;color:#efe7d6;border:1px solid #2e3138;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}select{margin-left:auto;max-width:100%}
+button,select{background:#2a2d33;color:#efe7d6;border:1px solid #2e3138;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}#ch{margin-left:auto;max-width:100%}
 footer{font-size:.78rem;color:#a59f93}a{color:#f0c27f;text-decoration:none}</style></head><body>
 <iframe id="yt" title="Slow TV player" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<div class="row"><span id="pm">Focus</span><b id="pc">25:00</b><button id="pgo">Start</button><button id="prs">Reset</button>
+<div class="row"><span id="pm">Focus</span><b id="pc">25:00</b><button id="pgo">Start</button><button id="prs">Reset</button><select id="plen" aria-label="Timer length"><option value="25">25 / 5</option><option value="50">50 / 10</option></select>
 <select id="ch" aria-label="Choose a channel"></select><button id="nx">Next journey</button></div>
 <footer><a href="https://atmospherenetwork.tv/" target="_blank" rel="noopener">Atmosphere Network</a> &middot; Videos play from YouTube: <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms</a> &middot; <a href="https://atmospherenetwork.tv/terms.html" target="_blank" rel="noopener">Terms</a> &middot; <a href="https://atmospherenetwork.tv/privacy.html" target="_blank" rel="noopener">Privacy</a></footer>
-<script>(function(){var P=[{"name": "Rail Boss", "ids": ["4j7iPtsMh6Y", "49PPSYZ8CAQ", "G_oL_i9p4ZQ", "l72tVq1WL28", "evikxZ_txl0", "rhroyWGfYC8", "yAllbKJcTpM", "IFC-12XfbYw"]}, {"name": "SkyBound TV", "ids": ["rhKzpvm7kzk", "PqIbJUd6I7c", "dotajz9QYaM", "9zxqWBOOFoo", "mtukotIvj2g", "dTscx3KZPco", "nnKtvfrNxpQ", "mXq48kIpUMs"]}, {"name": "Retro House", "ids": ["13tGtL8GV7g", "EuONa8wj8DE", "aVKve9uBfl4", "wZB2xo0lRPU", "G4FrLUwiDZs", "tgbhpk4LaRI", "UEdnu4W71og", "o6hq1rNINLY"]}, {"name": "Ocean Boss", "ids": ["pIRDAZgyibY", "jwiJfRc8RKY", "qpoJjAFIwSU", "phwmghf2Iak", "-RAM9r_CnKU", "TFZVRPvOJDk", "OmjKSRzT_FQ", "yMCvBZVuqxk"]}, {"name": "Trail Boss", "ids": ["j1kYJJUS2Ek", "QcLRA43yico", "Ur0CXC3cOAo", "-lpfFvJJPTI", "8LYEhISJ4G4", "zJlkXeaCLwY", "TcSXVap_3Os", "qJ1N9pe8wts"]}],$=function(i){return document.getElementById(i)},sel=$('ch'),n=0;
+<script>(function(){function mem(k,v){try{if(v===undefined)return localStorage.getItem('an_'+k);localStorage.setItem('an_'+k,v)}catch(e){return null}}
+var P=[{"key": "RailBoss", "name": "Rail Boss", "ids": ["4j7iPtsMh6Y", "49PPSYZ8CAQ", "G_oL_i9p4ZQ", "l72tVq1WL28", "evikxZ_txl0", "rhroyWGfYC8", "yAllbKJcTpM", "IFC-12XfbYw"]}, {"key": "SkyBound", "name": "SkyBound TV", "ids": ["rhKzpvm7kzk", "PqIbJUd6I7c", "dotajz9QYaM", "9zxqWBOOFoo", "mtukotIvj2g", "dTscx3KZPco", "nnKtvfrNxpQ", "mXq48kIpUMs"]}, {"key": "CyberCafe", "name": "Retro House", "ids": ["13tGtL8GV7g", "EuONa8wj8DE", "aVKve9uBfl4", "wZB2xo0lRPU", "G4FrLUwiDZs", "tgbhpk4LaRI", "UEdnu4W71og", "o6hq1rNINLY"]}, {"key": "OceanBoss", "name": "Ocean Boss", "ids": ["pIRDAZgyibY", "jwiJfRc8RKY", "qpoJjAFIwSU", "phwmghf2Iak", "-RAM9r_CnKU", "TFZVRPvOJDk", "OmjKSRzT_FQ", "yMCvBZVuqxk"]}, {"key": "TrailBoss", "name": "Trail Boss", "ids": ["j1kYJJUS2Ek", "QcLRA43yico", "Ur0CXC3cOAo", "-lpfFvJJPTI", "8LYEhISJ4G4", "zJlkXeaCLwY", "TcSXVap_3Os", "qJ1N9pe8wts"]}],$=function(i){return document.getElementById(i)},sel=$('ch'),n=0;
 P.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c.name;sel.appendChild(o)});
 function show(){var l=P[sel.value].ids;$('yt').src='https://www.youtube-nocookie.com/embed/'+l[n%l.length]+'?rel=0'}
-sel.onchange=function(){n=0;show()};$('nx').onclick=function(){n++;show()};if(P.length)show();
+sel.onchange=function(){n=0;mem('channel',P[sel.value].key);show();sel.blur()};$('nx').onclick=function(){n++;show()};
+P.forEach(function(c,i){if(c.key===mem('channel'))sel.value=i});if(P.length)show();
 // the timer follows the clock, so it stays right when the tab is in the background
-var focus=true,left=1500,end=0,run=null,ac=null;
+var mins=mem('length')==='50'?50:25,focus=true,left=mins*60,end=0,run=null,ac=null;
 function draw(){$('pc').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('pm').textContent=focus?'Focus':'Rest'}
 function chime(){try{var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=660;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(g).connect(ac.destination);o.start();o.stop(t+2.3)}catch(e){}}
-function tick(){var now=Date.now(),rang=false;while(now>=end){focus=!focus;end+=(focus?1500:300)*1000;rang=true}left=Math.ceil((end-now)/1000);if(rang)chime();draw()}
+function tick(){var now=Date.now(),rang=false;while(now>=end){focus=!focus;end+=(focus?mins:mins/5)*60000;rang=true}left=Math.ceil((end-now)/1000);if(rang)chime();draw()}
 function stop(){clearInterval(run);run=null;$('pgo').textContent='Start'}
 $('pgo').onclick=function(){if(run){tick();stop();return}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
 end=Date.now()+left*1000;this.textContent='Pause';run=setInterval(tick,500)};
-$('prs').onclick=function(){stop();focus=true;left=1500;draw()};draw()})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "132fadbe48b64ce5b23513a131f0db31"}'></script></body></html>
+function reset(){stop();focus=true;left=mins*60;draw()}
+$('prs').onclick=reset;$('plen').value=String(mins);$('plen').onchange=function(){mins=+this.value;mem('length',mins);reset();this.blur()};
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(e.detail&&b)b.blur()});
+document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest('select,button,a'))return;
+if(e.code==='Space'){e.preventDefault();$('pgo').click()}else if(e.key==='r'||e.key==='R')reset()});draw()})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "132fadbe48b64ce5b23513a131f0db31"}'></script></body></html>
