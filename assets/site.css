@@ -2,7 +2,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Avenir Next","Segoe UI",sans-serif}
 a{color:var(--amb2);text-decoration:none}a:hover{text-decoration:underline}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px 24px;background:rgba(23,24,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{font-weight:700;letter-spacing:.04em;color:var(--ink)}.top nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem}.top nav a{color:var(--mut)}.top nav a.on,.top nav a:hover{color:var(--amb2)}
+.exhale{color:var(--amb2);font-style:italic;margin-top:14px}.brand{font-weight:700;letter-spacing:.04em;color:var(--ink)}.top nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem}.top nav a{color:var(--mut)}.top nav a.on,.top nav a:hover{color:var(--amb2)}
 main{max-width:1180px;margin:0 auto;padding:28px 22px 60px}h1{font-size:2.1rem;line-height:1.2;margin:8px 0 10px}h2{font-size:1.3rem;margin:38px 0 12px}
 .lead{color:var(--mut);font-size:1.08rem;max-width:760px}.mut{color:var(--mut)}
 .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}.hero img{width:100%;max-height:520px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
